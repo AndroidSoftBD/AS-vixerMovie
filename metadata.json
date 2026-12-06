@@ -1,0 +1,6 @@
+{
+  "name": "VixerMovie",
+  "description": "Family-friendly cinema hub with 5-minute auto-sync, watch-to-earn coins, and encrypted social messaging by AndroidSoft.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

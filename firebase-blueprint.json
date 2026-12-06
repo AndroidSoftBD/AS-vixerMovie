@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account wallet, tier, watch progress, and streak state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Public display name" },
+        "coinBalance": { "type": "integer", "description": "Current VixerMovie coin balance" },
+        "totalWatchMinutes": { "type": "integer", "description": "Accumulated minutes watched" },
+        "tier": { "type": "string", "enum": ["Karma-1.0", "Karma-1.1 ultra"] },
+        "premiumUntilMillis": { "type": "integer", "description": "Epoch millis when timed premium expires" },
+        "lifetimePremium": { "type": "boolean", "description": "Whether user unlocked Lifetime Premium" },
+        "loginStreak": { "type": "integer", "description": "Consecutive daily check-in streak" },
+        "lastCheckInDay": { "type": "string", "description": "YYYY-MM-DD of last daily reward claim" },
+        "referralCode": { "type": "string", "description": "Unique invite code for 500-coin referrals" },
+        "referralCount": { "type": "integer", "description": "Number of redeemed referrals" },
+        "publicKeyFingerprint": { "type": "string", "description": "E2EE key fingerprint" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "coinBalance", "totalWatchMinutes", "tier", "premiumUntilMillis", "lifetimePremium", "loginStreak", "lastCheckInDay", "referralCode", "referralCount", "createdAt", "updatedAt"]
+    },
+    "PrivateSecurity": {
+      "title": "PrivateSecurity",
+      "description": "Owner-only security, OTP verification, and MFA settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "phoneMasked": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "mfaEnabled": { "type": "boolean" },
+        "otpAttempts": { "type": "integer" },
+        "e2eePublicKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "phoneMasked", "phoneVerified", "mfaEnabled", "otpAttempts", "createdAt", "updatedAt"]
+    },
+    "CustomMovie": {
+      "title": "CustomMovie",
+      "description": "User-added movie saved to their personal cloud catalog.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "lang": { "type": "string" },
+        "year": { "type": "integer" },
+        "duration": { "type": "string" },
+        "quality": { "type": "string" },
+        "poster": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "synopsis": { "type": "string" },
+        "newRelease": { "type": "boolean" },
+        "addedAt": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "lang", "year", "duration", "quality", "poster", "videoUrl", "mediaType", "synopsis", "newRelease", "addedAt", "createdAt", "updatedAt"]
+    },
+    "WatchState": {
+      "title": "WatchState",
+      "description": "Per-movie favorite status and watch progress backup.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "movieId": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "watchedSeconds": { "type": "integer" },
+        "lastWatchedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "movieId", "favorite", "watchedSeconds", "lastWatchedAtMillis", "createdAt", "updatedAt"]
+    },
+    "ShopRedemption": {
+      "title": "ShopRedemption",
+      "description": "Digital item or premium pass redeemed from Coin Shop.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "coinCost": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemTitle", "category", "coinCost", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public coin leaderboard ranking entry without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "coinBalance": { "type": "integer" },
+        "tier": { "type": "string", "enum": ["Karma-1.0", "Karma-1.1 ultra"] },
+        "loginStreak": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "coinBalance", "tier", "loginStreak", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "1-on-1 E2EE conversation room.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "roomTitle": { "type": "string" },
+        "lastMessageCipher": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "roomTitle", "lastMessageCipher", "lastMessageType", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "End-to-end encrypted message, photo share, or call log entry.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["text", "photo", "voice_call", "video_call"] },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "mediaName": { "type": "string" },
+        "callDurationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "participantUids", "messageType", "ciphertext", "iv", "callDurationSec", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user wallet, tier, streak, and watch stats."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateSecurity" },
+      "description": "Owner-only OTP, MFA, and E2EE key settings."
+    },
+    "/users/{userId}/custom_movies/{movieId}": {
+      "schema": { "$ref": "#/entities/CustomMovie" },
+      "description": "User's custom-added movies backed up to Firestore."
+    },
+    "/users/{userId}/watch_state/{movieId}": {
+      "schema": { "$ref": "#/entities/WatchState" },
+      "description": "Favorites and Continue Watching progress per movie."
+    },
+    "/users/{userId}/shop_items/{itemId}": {
+      "schema": { "$ref": "#/entities/ShopRedemption" },
+      "description": "Redeemed coin shop items and passes."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global leaderboard public ranking without PII."
+    },
+    "/chat_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "1-on-1 E2EE social chat rooms."
+    },
+    "/chat_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "E2EE messages, encrypted shared photos, and call logs."
+    }
+  }
+}

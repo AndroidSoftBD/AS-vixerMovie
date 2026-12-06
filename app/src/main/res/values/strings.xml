@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">VixerMovie</string>
+    <string name="studio_name">AndroidSoft</string>
+    <string name="version_badge">v1.M001.alpha | UI 1.0</string>
+    <string name="package_id_label">com.androidsoft.vixermovie.bd</string>
+    <string name="footer_text">© AndroidSoft • com.androidsoft.vixermovie.bd • Build 1.M001.alpha (UI 1.0)</string>
+    <string name="offline_banner_text">You are offline. Showing saved family movies and cached rewards.</string>
+    <string name="sync_toast_added">New latest movies added!</string>
+    <string name="show_all_movies">Show All Movies</string>
+</resources>
